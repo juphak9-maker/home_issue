@@ -52,8 +52,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .item h3{margin:0 0 2px;font-family:Marong,sans-serif;font-weight:500;font-size:20px;line-height:1.25}
 .item.done h3{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--org);text-decoration-thickness:2px}
 .line2{display:flex;align-items:flex-end;gap:8px}
-.tag{flex:1;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:6px}
-.amt{width:112px;flex:none;min-height:40px;border:0;border-bottom:1.5px dashed var(--mute);background:transparent;padding:0 2px;font-family:Marong,sans-serif;font-size:21px;text-align:end;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tag{flex:1;font-size:12.5px;color:var(--mute);line-height:1.3;padding-bottom:6px;overflow-wrap:anywhere}
+.amt{width:min(112px,40%);flex:none;min-height:40px;border:0;border-bottom:1.5px dashed var(--mute);background:transparent;padding:0 2px;font-family:Marong,sans-serif;font-size:21px;text-align:end;font-variant-numeric:tabular-nums;color:var(--ink)}
 .amt::placeholder{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mute)}
 .ck{width:48px;height:48px;border:2.5px solid var(--line);border-radius:16px 12px 15px 11px/12px 16px 11px 15px;background:var(--paper);display:grid;place-items:center;cursor:pointer;padding:0}
 .ck svg{width:26px;height:26px;opacity:0}
@@ -125,6 +125,7 @@ const PAY={
  '남편':[['남편 신용카드','신용카드'],['현금영수증 (남편 번호)','현금영수증'],['계좌 자동이체','계좌이체']],
  '아내':[['현대카드M (가족카드)','신용카드'],['아내 구독 제휴카드','신용카드'],['경차유류 체크카드','체크카드'],['계좌 자동이체','계좌이체']]
 };
+const SHORT={'아내 구독 제휴카드':'제휴카드','현대카드M (가족카드)':'현대카드M','경차유류 체크카드':'경차유류카드','현금영수증 (남편 번호)':'현금영수증','계좌 자동이체':'자동이체','남편 신용카드':'남편 신용카드'};
 const $=id=>document.getElementById(id);
 const fmt=n=>n==null||isNaN(n)?'-':Math.round(n).toLocaleString('ko-KR');
 const num=s=>{if(s==null)return null;const t=String(s).replace(/[^0-9.-]/g,'');return t===''?null:Number(t)};
@@ -174,7 +175,7 @@ function draw(){
   const el=document.createElement('div');el.className='item'+(r.done?' done':'');
   el.innerHTML=`<svg class="leaf" viewBox="0 0 40 30" aria-hidden="true"><path d="M3 15C8 3 26 0 37 4C35 18 22 29 6 25" fill="var(--leaf)" stroke="var(--leafd)" stroke-width="1.6"/><path d="M3 15C14 15 24 11 34 6" fill="none" stroke="var(--leafd)" stroke-width="1.6" stroke-linecap="round"/></svg><div><h3></h3><div class="line2"><span class="tag"></span><input class="amt" type="text" inputmode="numeric" enterkeyhint="done" aria-label="실제 금액"></div></div><button class="ck" aria-label="완료"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="note"></div>`;
   el.querySelector('h3').textContent=r.item;
-  el.querySelector('.tag').textContent=r.pay;
+  el.querySelector('.tag').textContent=SHORT[r.pay]||r.pay;
   const inp=el.querySelector('.amt'),ck=el.querySelector('.ck'),nt=el.querySelector('.note');
   inp.placeholder=r.plan?'계획 '+fmt(r.plan):'금액 적기';
   inp.value=r.act==null?'':fmt(r.act);
